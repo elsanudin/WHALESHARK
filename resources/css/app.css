@@ -1,0 +1,10 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+a{
+    overflow-x: hidden;
+    overflow-y: hidden;
+    background-color: rgb(110, 188, 202);
+    overflow-y: scroll;
+}
