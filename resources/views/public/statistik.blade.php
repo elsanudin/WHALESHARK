@@ -73,7 +73,7 @@
 
             <div class="calendar" style="display:flex; flex-wrap:wrap;">
 
-                @foreach ($data as $tanggal => $jumlah)
+                @foreach ($tanggalList as $tanggal => $jumlah)
                     <div class="day">
                         {{ substr($tanggal, -2) }}
                         @if ($jumlah > 0)
