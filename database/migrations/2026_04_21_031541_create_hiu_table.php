@@ -14,6 +14,8 @@ return new class extends Migration
         Schema::create('hiu', function (Blueprint $table) {
             $table->id();
             $table->date('tanggal');
+            $table->date('bulan');
+            $table->date('tahun');
             $table->integer('jumlah');
             $table->timestamps();
         });

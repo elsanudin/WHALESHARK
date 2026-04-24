@@ -9,7 +9,7 @@
     <div class="stat-box">
       <div class="icon">👥</div>
       <div>
-        <h4>1,248</h4>
+        <h4>{{ $registrasi->total }}</h4>
         <p>Pengunjung</p>
       </div>
     </div>
@@ -67,24 +67,20 @@
         </iframe>
         <div class="kalender" >
             <h2 style="text-align:center;">📅 Kalender Kemunculan Hiu</h2>
+            <a href="/statistik?bulan={{ $bulan-1 }}&tahun={{ $tahun }}#statistik">⬅</a>
+            <span>{{ $bulan }} / {{ $tahun }}</span>
+            <a href="/statistik?bulan={{ $bulan+1 }}&tahun={{ $tahun }}#statistik">➡</a>
 
             <div class="calendar" style="display:flex; flex-wrap:wrap;">
 
-                @for ($i = 1; $i <= 31; $i++)
-                    @php
-                        $tanggal = date('Y-m-') . str_pad($i, 2, '0', STR_PAD_LEFT);
-                        $jumlah = $data[$tanggal] ?? 0;
-                    @endphp
-
+                @foreach ($data as $tanggal => $jumlah)
                     <div class="day">
-                        <span class="date">{{ $i }}</span>
-
-                        @if($jumlah > 0)
+                        {{ substr($tanggal, -2) }}
+                        @if ($jumlah > 0)
                             <div class="badge">{{ $jumlah }} 🦈</div>
                         @endif
                     </div>
-                @endfor
-
+                @endforeach
             </div>
         </div>
     </div>

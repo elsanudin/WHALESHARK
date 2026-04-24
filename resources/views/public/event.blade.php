@@ -24,7 +24,7 @@
   <!-- Peta Lokasi -->
   <div class="card">
     <div class="card-header">
-    <h2> Lokasi</h2>
+    <h2>📍Lokasi</h2>
     </div>
 
     <div class="map">

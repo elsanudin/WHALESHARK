@@ -2,6 +2,27 @@
 <link href="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.8/index.global.min.css" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.8/index.global.min.js"></script>
 <style>
+    html {
+        scroll-behavior: smooth;
+    }
+    @keyframes fadeInUp {
+        from { opacity: 0; transform: translateY(30px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+
+    .reveal {
+        opacity: 0;
+        transform: translateY(60px);
+        transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+    }
+    .reveal.active {
+        opacity: 1;
+        transform: translateY(0);
+    }
     body{
         overflow-x: hidden;
         background-color: rgb(220, 219, 219);
@@ -17,9 +38,12 @@
     .button{
         color: black;
         margin-right: 10px;
+        transition: color 0.3s ease, transform 0.3s ease;
+        display: inline-block;
     }
     .button:hover{
         color: blue;
+        transform: translateY(-2px);
     }
     .nav{
         width: 100%;
@@ -39,6 +63,7 @@
     .welcome{
         margin: 0 0 0 50px;
         color: white;
+        animation: fadeIn 1s ease-out;
     }
     .ucapan{
         font-size: 45px;
@@ -46,6 +71,7 @@
         margin: 0 0 3px 0;
         font-weight: 600;
         height: 55;
+        animation: fadeInUp 1s ease-out;
     }
     .ucapan1{
         font-size: 45px;
@@ -53,6 +79,7 @@
         margin: 0 0 3px 0;
         font-weight: 600;
         height: 55;
+        animation: fadeInUp 1s ease-out 0.2s both;
     }
     .button1{
         background-color: rgb(74, 170, 170);
@@ -65,17 +92,20 @@
         border-radius: 10px;
         align-items: center;
         position: absolute;
+        transition: all 0.3s ease;
     }
     .button1:hover{
         background-color: white;
         padding: 0 15px 0 15px;
         justify-content:center;
         display: flex;
-        width: 7.5rem;
-        height: 30px;
+        width: 8rem;
+        height: 35px;
         color: rgb(74, 170, 170);
         border-radius: 10px;
         align-items: center;
+        transform: translateY(-3px);
+        box-shadow: 0 5px 15px rgba(0,0,0,0.2);
     }
     .button2{
         background-color: white;
@@ -89,22 +119,26 @@
         align-items: center;
         position: absolute;
         margin: 0 0 0 10.5rem;
+        transition: all 0.3s ease;
     }
     .button2:hover{
         background-color: rgb(74, 170, 170);
         padding: 0 15px 0 15px;
         justify-content:center;
         display: flex;
-        width: 7.5rem;
-        height: 30px;
+        width: 8rem;
+        height: 35px;
         color: white;
         border-radius: 10px;
         align-items: center;
+        transform: translateY(-3px) scale(1.02);
+        box-shadow: 0 5px 15px rgba(0,0,0,0.2);
     }
     .card-button{
         display: flex;
         flex-wrap: wrap;
         gap: 10px;
+        animation: fadeInUp 1s ease-out 0.6s both;
     }
     .informasi{
         height: 38vh;
@@ -113,6 +147,11 @@
         padding:20px;
         width: 80%;
         font-family: 'Poppins', sans-serif;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .informasi:hover {
+        transform: translateY(-10px) scale(1.02);
+        box-shadow: 0 10px 25px rgba(0,0,0,0.1);
     }
     .antrian-kapal{
         height: 38vh;
@@ -177,6 +216,11 @@
         width: 25%;
         height: 18rem;
         border-radius: 10px;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .card-antrian:hover {
+        transform: translateY(-10px) scale(1.02);
+        box-shadow: 0 15px 30px rgba(0,0,0,0.1);
     }
     .card-header{
         background-color: rgb(110, 188, 202);
@@ -210,6 +254,11 @@
     padding: 15px;
     width: 50%;
     box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .card:hover {
+        transform: translateY(-5px) scale(1.05);
+        box-shadow: 0 12px 25px rgba(0,0,0,0.1);
     }
 
     /* Header */
@@ -282,10 +331,12 @@
     border-radius: 6px;
     cursor: pointer;
     font-size: 12px;
+    transition: all 0.3s ease;
     }
 
     .map-btn:hover {
     background: #2980b9;
+    transform: scale(1.05);
     }
     
     .stats-card {
@@ -323,6 +374,12 @@
     border-radius: 10px;
     background: #f8fafc;
     border: 1px solid #e5e7eb;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+    }
+    .stat-box:hover {
+        transform: translateY(-5px) scale(1.02);
+        box-shadow: 0 8px 15px rgba(0,0,0,0.05);
+        background-color: #fff;
     }
 
     /* Icon */
@@ -358,7 +415,7 @@
         gap:5%;
         justify-content: center;
     }
-    <>
+
         .calendar {
             display: grid;
             grid-template-columns: repeat(7, 1fr);
@@ -412,22 +469,44 @@
     <div class="welcome">
         <p class="ucapan">Selamat Datang  Di Sistem</p>
         <p class="ucapan1">Informasi Wisata Hiu Paus</p>
-        <p>Nikmati keindahan laut, berinteraksi secara langsung dengan hiu paus</p>
+        <p style="animation: fadeInUp 1s ease-out 0.4s both;">Nikmati keindahan laut, berinteraksi secara langsung dengan hiu paus</p>
         <div class="card-button">
             <a class="button1" href="#informasi">Lihat Informasi</a>
             <a class="button2" href="#antrian-kapal">Cek Antrian Kapal</a>
         </div>
     </div>
 </div>
-<div id="informasi" class="informasi">
+<div id="informasi" class="informasi reveal">
     @include('public.informasi')
 </div>
-<div id="event&maps" class="event-maps">
+<div id="event&maps" class="event-maps reveal">
     @include('public.event')
 </div>
-<div id="statistik" class="statistik">
+<div id="statistik" class="statistik reveal">
     @include('public.statistik')
 </div>
-<div id="antrian-kapal" class="antrian-kapal">
+<div id="antrian-kapal" class="antrian-kapal reveal">
     @include('public.antrian')
 </div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        const reveals = document.querySelectorAll(".reveal");
+
+        const revealObserver = new IntersectionObserver(function(entries, observer) {
+            entries.forEach(function(entry) {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("active");
+                } else {
+                    entry.target.classList.remove("active");
+                }
+            });
+        }, {
+            threshold: 0.15
+        });
+
+        reveals.forEach(function(reveal) {
+            revealObserver.observe(reveal);
+        });
+    });
+</script>
