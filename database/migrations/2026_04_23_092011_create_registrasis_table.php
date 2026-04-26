@@ -13,13 +13,15 @@ return new class extends Migration
     {
         Schema::create('registrasis', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('tiket_id')->constrained('tikets')->onDelete('cascade');
             $table->integer('pangkalan');
             $table->string('nama');
             $table->string('alamat');
             $table->integer('anak');
             $table->integer('dewasa');
+            $table->integer('jumlah_pengunjung');
             $table->integer('total')->nullable();
-            $table->integer('no_hp')->nullable();
+            $table->string('no_hp')->nullable();
             $table->timestamps();
         });
     }

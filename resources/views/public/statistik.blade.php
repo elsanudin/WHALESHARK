@@ -9,7 +9,7 @@
     <div class="stat-box">
       <div class="icon">👥</div>
       <div>
-        <h4>{{ $registrasi->total }}</h4>
+        <h4>{{ $registrasi->jumlah_pengunjung}}</h4>
         <p>Pengunjung</p>
       </div>
     </div>

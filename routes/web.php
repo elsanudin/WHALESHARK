@@ -15,7 +15,10 @@ Route::get('/', function () {
     Route::get('/antrian', [KapalController::class, 'public']);
     Route::get('/kalender', [KalenderController::class, 'index']);
 
+    Route::get('/registrasi/{pangkalan}/{token}', [RegistrasiController::class, 'loginQR']);
+    Route::get('/registrasi/{pangkalan}', [RegistrasiController::class, 'form']);
     Route::get('/registrasi/{pangkalan}', [RegistrasiController::class, 'index']);
+    // Route::get('/registrasi/{pangkalan}', [RegistrasiController::class, 'create']);
     Route::post('/registrasi/store', [RegistrasiController::class, 'store']);
     
     Route::middleware(['auth'])->prefix('admin')->group(function () {
