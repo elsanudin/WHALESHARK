@@ -26,7 +26,7 @@ class RegistrasiController extends Controller
         }
 
         // optional: expired
-        if (now()->diffInMinutes(session('waktu_masuk')) > 10) {
+        if (now()->diffInMinutes(session('waktu_masuk')) > 2) {
             session()->flush();
             return redirect('/')->with('error', 'QR expired!');
         }
@@ -65,7 +65,7 @@ class RegistrasiController extends Controller
     public function loginQR($pangkalan, $token)
     {
         $validTokens = [
-            '3' => '    ',
+            '3' => '9fA3kLx8QzP7',
             '4' => 'X2mN9vR4TqW1',
         ];
 
